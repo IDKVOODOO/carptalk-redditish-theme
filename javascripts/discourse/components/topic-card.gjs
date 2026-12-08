@@ -169,7 +169,7 @@ export default class TopicCard extends Component {
         {{/unless}}
 
         <span class="reply-count">
-          {{icon "reply"}}
+          {{icon "far-comment"}}
           {{@topic.replyCount}}
           {{i18n "replies"}}
         </span>
