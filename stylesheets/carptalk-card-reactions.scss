@@ -1,0 +1,78 @@
+.custom-topic-layout .custom-topic-layout_bottom-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+  > .reply-count { margin-inline-start: auto !important; }
+}
+.custom-topic-layout_bottom-bar > .ct-card-like-group {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--primary-high);
+  flex: 0 0 auto;
+  cursor: default;
+  span { margin-right: 0; }
+  .ct-card-total { color: var(--primary-high); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .ct-card-like-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--primary-very-low);
+    color: var(--primary-high);
+    border-radius: 999px;
+    overflow: visible;
+    button.reaction-button, > button, > a {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      width: auto !important;
+      padding: 0 12px !important;
+      background: transparent;
+      color: inherit;
+      border: 0;
+      border-radius: 999px;
+      font-size: 14px !important;
+      text-decoration: none;
+    }
+    button.reaction-button::after {
+      content: "Like";
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .has-used-main-reaction button.reaction-button::after { content: "Liked"; }
+    .has-reacted:not(.has-used-main-reaction) button.reaction-button::after { content: "Reacted"; }
+  }
+  .ct-card-reactions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 3px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    :is(img,svg) { width: 18px; height: 18px; }
+  }
+}
+
+.custom-topic-layout_bottom-bar > .ct-card-like-group .ct-card-like-pill {
+  &, button.reaction-button, > button, > a {
+    box-sizing: border-box;
+    min-height: 0 !important;
+    height: 35px !important;
+    max-height: 35px !important;
+  }
+}
+
+.ct-card-like-group .ct-no-likes {
+  font-size: 13px;
+  color: var(--primary-high);
+  white-space: nowrap;
+}

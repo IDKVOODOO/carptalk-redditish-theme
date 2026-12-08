@@ -1,8 +1,34 @@
 {
-  "about_url": null,
-  "license_url": null,
-  "assets": {},
   "name": "redditish",
+  "component": false,
+  "license_url": null,
+  "about_url": null,
+  "authors": null,
+  "theme_version": null,
+  "minimum_discourse_version": null,
+  "maximum_discourse_version": null,
+  "assets": {},
+  "color_schemes": {
+    "carp talk light": {
+      "primary": "000000",
+      "secondary": "ffffff",
+      "tertiary": "20bdc7",
+      "quaternary": "3369FF",
+      "header_background": "ffffff",
+      "header_primary": "000000",
+      "selected": "ffffff",
+      "hover": "f2f2f2",
+      "highlight": "ffff00",
+      "danger": "BB1122",
+      "success": "3d854d",
+      "love": "9D256B",
+      "primary-medium": "696969",
+      "primary-low-mid": "909090",
+      "highlight-high": "0036E6",
+      "highlight-medium": "e0e9ff",
+      "highlight-low": "e0e9ff"
+    }
+  },
   "modifiers": {
     "serialize_topic_excerpts": true,
     "topic_thumbnail_sizes": [
@@ -12,10 +38,5 @@
       ]
     ]
   },
-  "color_schemes": {},
-  "components": [
-    "https://github.com/discourse/discourse-full-width-component.git",
-    "https://github.com/discourse/discourse-header-search.git"
-  ],
-  "screenshots": ["screenshots/light.png", "screenshots/dark.png"]
+  "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966"
 }
