@@ -76,3 +76,55 @@
   color: var(--primary-high);
   white-space: nowrap;
 }
+
+// Combined reaction pill: retain two independent native action targets.
+.custom-topic-layout_bottom-bar > .ct-card-like-group {
+  gap: 0;
+  border-radius: 999px;
+  &:has(> .ct-card-like-pill), &:has(> .ct-card-reactions) {
+    background: var(--primary-very-low);
+  }
+  .ct-card-like-pill {
+    background: transparent;
+    flex: none;
+    .discourse-reactions-actions { flex: none; width: auto; margin: 0; }
+  }
+  .ct-card-reactions {
+    box-sizing: border-box;
+    position: relative;
+    flex: none;
+    min-height: 35px !important;
+    height: 35px !important;
+    max-height: 35px !important;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: inherit;
+    .ct-card-total {
+      background: transparent !important;
+      padding: 0 !important;
+      min-width: 0;
+      width: auto;
+      height: auto;
+      margin-inline-start: 2px;
+    }
+    > img + img { margin-inline-start: -4px; }
+  }
+  > .ct-card-like-pill + .ct-card-reactions::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--primary-low);
+    pointer-events: none;
+  }
+  .ct-card-like-pill button.reaction-button:focus-visible,
+  .ct-card-like-pill > a:focus-visible,
+  .ct-card-reactions:focus-visible { outline: 2px solid var(--tertiary); outline-offset: -2px; }
+  @media (hover: hover) {
+    .ct-card-like-pill button.reaction-button:hover,
+    .ct-card-like-pill > a:hover,
+    .ct-card-reactions:hover { background: var(--primary-low); }
+  }
+}
