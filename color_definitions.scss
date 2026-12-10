@@ -1,0 +1,12 @@
+$redditish-background-color: dark-light-choose(#dae0e6, $header_background);
+$redditish-border-color: dark-light-choose($primary-low-mid, $primary-very-low);
+$redditish-border-highlight-color: dark-light-choose(
+  $primary-600,
+  $primary-300
+);
+
+:root {
+  --redditish-bg-color: #{$redditish-background-color};
+  --redditish-border-color: #{$redditish-border-color};
+  --redditish-border-highlight-color: #{$redditish-border-highlight-color};
+}
