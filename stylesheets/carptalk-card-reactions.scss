@@ -128,3 +128,27 @@
     .ct-card-reactions:hover { background: var(--primary-low); }
   }
 }
+
+// Compact feed metrics, using the same palette as the reaction pill.
+.custom-topic-layout .custom-topic-layout_bottom-bar {
+  column-gap: 6px;
+  row-gap: 4px;
+  > .reply-count, > .share-toggle, > .ct-card-view-count {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 35px;
+    min-height: 35px;
+    padding: 0 10px;
+    margin-inline-end: 0;
+    border-radius: 999px;
+    background: var(--primary-very-low);
+    color: var(--primary-high);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    > svg { width: 14px; height: 14px; color: inherit; }
+  }
+  > .ct-card-view-count { margin-inline-start: 0; }
+}
