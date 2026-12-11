@@ -28,6 +28,39 @@ export default class TopicCard extends Component {
   @service currentUser;
   @service modal;
 
+  get feedThumbnails() {
+    const thumbnails = (this.args.topic.thumbnails || []).filter(
+      (image) => image.url && image.width > 0 && image.height > 0
+    );
+    const optimized = thumbnails.filter(
+      (image) => image.max_width != null || image.url.includes("/optimized/")
+    );
+    const candidates = optimized.length ? optimized : thumbnails;
+    const byWidth = new Map();
+    for (const image of candidates) {
+      if (!byWidth.has(image.width)) {
+        byWidth.set(image.width, image);
+      }
+    }
+    return [...byWidth.values()].sort((a, b) => a.width - b.width);
+  }
+
+  get feedImage() {
+    const images = this.feedThumbnails;
+    const target = this.args.compact ? 320 : 800;
+    return images.find((image) => image.width >= target) || images.at(-1);
+  }
+
+  get feedSrcset() {
+    return this.feedThumbnails
+      .map((image) => `${image.url} ${image.width}w`)
+      .join(", ");
+  }
+
+  get feedSizes() {
+    return this.args.compact ? "320px" : "(max-width: 768px) 100vw, 700px";
+  }
+
   get newDotText() {
     return this.currentUser?.trust_level > 0
       ? ""
@@ -145,12 +178,16 @@ export default class TopicCard extends Component {
         </div>
       {{/unless}}
 
-      {{#if @topic.thumbnails}}
+      {{#if this.feedImage}}
         <div class="custom-topic-layout_image">
           <img
-            height={{get @topic "thumbnails.0.height"}}
-            width={{get @topic "thumbnails.0.width"}}
-            src={{get @topic "thumbnails.0.url"}}
+            height={{this.feedImage.height}}
+            width={{this.feedImage.width}}
+            loading="lazy"
+            decoding="async"
+            sizes={{this.feedSizes}}
+            srcset={{this.feedSrcset}}
+            src={{this.feedImage.url}}
           />
         </div>
       {{else}}
@@ -168,16 +205,20 @@ export default class TopicCard extends Component {
           {{/if}}
         {{/unless}}
 
-        <span class="reply-count">
-          {{icon "reply"}}
+        <span class="reply-count" title={{i18n "replies"}}>
+          {{icon "far-comment"}}
           {{@topic.replyCount}}
-          {{i18n "replies"}}
+          <span class="sr-only">{{i18n "replies"}}</span>
         </span>
 
         {{#unless @compact}}
           <span {{on "click" this.share}} class="share-toggle">
             {{icon "link"}}
             {{i18n "post.quote_share"}}
+          </span>
+          <span class="ct-card-view-count" title="Views">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="sr-only">Views</span>{{@topic.views}}
           </span>
         {{/unless}}
       </div>

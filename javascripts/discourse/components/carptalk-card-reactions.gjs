@@ -135,8 +135,8 @@ export default class CardLike extends Component {
           <button type="button" class="ct-card-reactions"
             aria-label="See who reacted" aria-haspopup="dialog"
             {{on "click" this.showUsers}}>
-            <span class="ct-card-total">{{this.count}}</span>
             {{#each this.topTwo as |reaction|}}{{reactionEmoji reaction.id}}{{/each}}
+            <span class="ct-card-total">{{this.count}}</span>
           </button>
           {{else if this.ownPost}}
             <span class="ct-no-likes">No likes yet</span>

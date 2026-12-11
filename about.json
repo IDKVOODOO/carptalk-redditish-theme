@@ -13,20 +13,20 @@
       "primary": "000000",
       "secondary": "ffffff",
       "tertiary": "20bdc7",
-      "quaternary": "3369FF",
+      "quaternary": "3369ff",
       "header_background": "ffffff",
       "header_primary": "000000",
+      "highlight": "ffff00",
       "selected": "ffffff",
       "hover": "f2f2f2",
-      "highlight": "ffff00",
-      "danger": "BB1122",
+      "danger": "bb1122",
       "success": "3d854d",
-      "love": "9D256B",
-      "primary-medium": "696969",
+      "love": "9d256b",
       "primary-low-mid": "909090",
-      "highlight-high": "0036E6",
+      "primary-medium": "696969",
+      "highlight-low": "e0e9ff",
       "highlight-medium": "e0e9ff",
-      "highlight-low": "e0e9ff"
+      "highlight-high": "0036e6"
     }
   },
   "modifiers": {
@@ -35,7 +35,9 @@
       [
         620,
         500
-      ]
+      ],
+      [800, 800],
+      [1600, 1600]
     ]
   },
   "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966"
