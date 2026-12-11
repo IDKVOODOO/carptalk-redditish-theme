@@ -1,3 +1,4 @@
+
 import Component from "@glimmer/component";
 import CarpTalkCardReactions from "./carptalk-card-reactions";
 import { get } from "@ember/helper";
@@ -28,37 +29,30 @@ export default class TopicCard extends Component {
   @service currentUser;
   @service modal;
 
-  get feedThumbnails() {
+  get feedImage() {
     const thumbnails = (this.args.topic.thumbnails || []).filter(
       (image) => image.url && image.width > 0 && image.height > 0
     );
+
     const optimized = thumbnails.filter(
-      (image) => image.max_width != null || image.url.includes("/optimized/")
+      (image) =>
+        image.max_width != null ||
+        image.url.includes("/optimized/")
     );
-    const candidates = optimized.length ? optimized : thumbnails;
-    const byWidth = new Map();
-    for (const image of candidates) {
-      if (!byWidth.has(image.width)) {
-        byWidth.set(image.width, image);
-      }
+
+    const suitable = optimized.filter(
+      (image) => image.width <= 620 && image.height <= 500
+    );
+
+    if (suitable.length) {
+      return suitable.sort(
+        (a, b) => b.width * b.height - a.width * a.height
+      )[0];
     }
-    return [...byWidth.values()].sort((a, b) => a.width - b.width);
-  }
 
-  get feedImage() {
-    const images = this.feedThumbnails;
-    const target = this.args.compact ? 320 : 800;
-    return images.find((image) => image.width >= target) || images.at(-1);
-  }
-
-  get feedSrcset() {
-    return this.feedThumbnails
-      .map((image) => `${image.url} ${image.width}w`)
-      .join(", ");
-  }
-
-  get feedSizes() {
-    return this.args.compact ? "320px" : "(max-width: 768px) 100vw, 700px";
+    return (optimized.length ? optimized : thumbnails).sort(
+      (a, b) => a.width * a.height - b.width * b.height
+    )[0];
   }
 
   get newDotText() {
@@ -185,8 +179,6 @@ export default class TopicCard extends Component {
             width={{this.feedImage.width}}
             loading="lazy"
             decoding="async"
-            sizes={{this.feedSizes}}
-            srcset={{this.feedSrcset}}
             src={{this.feedImage.url}}
           />
         </div>
